@@ -1,7 +1,19 @@
 import { readFileSync, existsSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, normalize, isAbsolute, sep } from 'node:path';
 
 export const CONFIG_FILE = '.codegrowth.json';
+
+// True when p is a non-empty relative path that stays inside the repository.
+// Backslashes count as separators on every platform so Windows paths are checked too.
+export function insideRepo(p) {
+  if (typeof p !== 'string' || p.length === 0) return false;
+  const posix = p.replaceAll('\\', '/');
+  if (posix.startsWith('/') || /^[A-Za-z]:/.test(posix)) return false;
+  const normalized = normalize(posix);
+  if (normalized === '' || normalized === '.' || normalized === '..') return false;
+  if (isAbsolute(normalized) || /^[A-Za-z]:/.test(normalized)) return false;
+  return !normalized.startsWith('..' + sep) && !normalized.startsWith('../');
+}
 
 export const ALERT_IDS = ['growth-spike', 'above-baseline', 'tests-outpace-source', 'concentrated-growth', 'deps-jump', 'unusual-growth'];
 
@@ -157,6 +169,7 @@ function validate(c) {
   for (const [k, v] of Object.entries(c.categories || {})) {
     if (!['source', 'tests', 'docs', 'config'].includes(k)) problems.push(`unknown category "${k}" (use source, tests, docs, config)`);
     else if (!Array.isArray(v)) problems.push(`"categories.${k}" must be an array of globs`);
+    else if (v.some((entry) => typeof entry !== 'string')) problems.push(`"categories.${k}" entries must be strings`);
   }
   for (const [k, v] of Object.entries(c.alerts || {})) {
     if (k === 'disable') {
@@ -166,6 +179,8 @@ function validate(c) {
   }
   if (typeof c.readme?.sparkline !== 'boolean') problems.push('"readme.sparkline" must be true or false');
   if (!['line', 'area'].includes(c.readme?.chart)) problems.push('"readme.chart" must be "line" or "area"');
+  if (!insideRepo(c.readme?.file)) problems.push('"readme.file" must be a non-empty relative path inside the repository');
+  if (!insideRepo(c.readme?.svgDir)) problems.push('"readme.svgDir" must be a non-empty relative path inside the repository');
   if (!Number.isInteger(c.readme?.rows) || c.readme.rows < 1) problems.push('"readme.rows" must be a whole number of 1 or more');
   if (typeof c.readme?.alerts !== 'boolean') problems.push('"readme.alerts" must be true or false');
   if (typeof c.readme?.offer !== 'boolean') problems.push('"readme.offer" must be true or false');
