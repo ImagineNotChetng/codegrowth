@@ -156,3 +156,16 @@ test('directory plugin skills need no extra approval', () => {
   }
   assert.match(read('directory-plugin/skills/prune/SKILL.md'), /Don't run anything from `tools`/);
 });
+
+// 197f319 was still refused with "Needs a person's approval", so each skill
+// asks the user before it runs the `codegrowth` command at all (#240).
+test('directory plugin skills ask before running codegrowth', () => {
+  for (const f of files.filter((f) => /^skills\/[^/]+\/SKILL\.md$/.test(f))) {
+    const text = read(`directory-plugin/${f}`);
+    const ask = text.indexOf('**Ask first.**');
+    assert.ok(ask > 0, `${f}: no ask-first step`);
+    const firstRun = text.search(/`codegrowth (--version|snapshot|check|prune|readme)/);
+    assert.ok(firstRun > ask, `${f}: runs codegrowth before asking`);
+    assert.match(text, /Run nothing until they say yes/);
+  }
+});
