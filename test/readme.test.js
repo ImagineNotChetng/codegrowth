@@ -158,6 +158,9 @@ test('readme --file targets another markdown file and --no-svg skips images', as
     assert.match(md, /codegrowth:start/);
     assert.doesNotMatch(md, /<picture>/);
     assert.ok(!existsSync(join(r.dir, '.codegrowth')));
+    const escaped = join(r.dir, '..', 'escaped-codegrowth-test.md');
+    await assert.rejects(() => run(['readme', '--file', '../escaped-codegrowth-test.md', '--no-svg'], r.dir), /--file must be a relative path inside the repository/);
+    assert.ok(!existsSync(escaped));
   } finally { r.cleanup(); }
 });
 

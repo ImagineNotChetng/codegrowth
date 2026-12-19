@@ -301,6 +301,7 @@ const commands = {
   async readme(argv, io) {
     if (argv.includes('--decline')) return declineReadme(argv, io);
     const { snap, config, opts, cwd } = takeSnapshot(argv, io, { file: 'string', svg: 'boolean', chart: 'string', check: 'boolean' });
+    if (opts.file !== undefined && !insideRepo(opts.file)) throw new Error('--file must be a relative path inside the repository');
     if (opts.chart !== undefined && !['line', 'area'].includes(opts.chart)) throw new Error('--chart must be line or area');
     if (opts.file !== undefined && !insideRepo(opts.file)) throw new Error('--file must be a relative path inside the repository');
     const root = repoRoot(cwd);

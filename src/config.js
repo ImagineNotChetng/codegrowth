@@ -177,6 +177,8 @@ function validate(c) {
       else for (const id of v) if (!ALERT_IDS.includes(id)) problems.push(`unknown alert "${id}" in "alerts.disable" (use ${ALERT_IDS.join(', ')})`);
     } else if (typeof v !== 'number' || v < 0) problems.push(`"alerts.${k}" must be a non-negative number`);
   }
+  if (!insideRepo(c.readme?.file)) problems.push('"readme.file" must be a relative path inside the repository');
+  if (!insideRepo(c.readme?.svgDir)) problems.push('"readme.svgDir" must be a relative path inside the repository');
   if (typeof c.readme?.sparkline !== 'boolean') problems.push('"readme.sparkline" must be true or false');
   if (!['line', 'area'].includes(c.readme?.chart)) problems.push('"readme.chart" must be "line" or "area"');
   if (!insideRepo(c.readme?.file)) problems.push('"readme.file" must be a non-empty relative path inside the repository');
