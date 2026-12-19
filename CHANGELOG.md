@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Changed
+
+- The directory plugin's snapshot skill no longer saves a setting when the user turns down the README chart and no longer points to the GitHub Action. Both directory skills say that they only use a `codegrowth` command already on the machine, add nothing, and that the commands stay local (#240).
+
 ## [0.4.0] - 2026-12-19
 
 ### Added
