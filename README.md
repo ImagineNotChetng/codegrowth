@@ -224,6 +224,16 @@ codegrowth reads each file straight from git (`git ls-tree` and `git cat-file`),
 
 Issues and pull requests are welcome. Look for [good first issues](https://github.com/nolawi/codegrowth/labels/good%20first%20issue) and see [CONTRIBUTING.md](CONTRIBUTING.md) and the [changelog](CHANGELOG.md).
 
+If codegrowth helps you, a star helps others find it. It's optional and never needed for anything.
+
+## Contributors
+
+Thank you to everyone who has opened an issue, sent a pull request or reported a false positive.
+
+[![Avatars of codegrowth contributors](https://contrib.rocks/image?repo=nolawi/codegrowth)](https://github.com/nolawi/codegrowth/graphs/contributors)
+
+<sub>Made with [contrib.rocks](https://contrib.rocks). The full list is on the [contributors page](https://github.com/nolawi/codegrowth/graphs/contributors).</sub>
+
 ## This repo
 
 codegrowth measuring itself, refreshed by its own GitHub Action:
