@@ -6,13 +6,15 @@ allowed-tools: Read, Grep, Glob, LS
 
 # codegrowth snapshot
 
-This skill uses the `codegrowth` command-line tool. Run it from the repository root as `codegrowth <command> [options]`.
+This skill uses the `codegrowth` command-line tool, run from the repository root, and only after the user agrees (see "Before you start").
 
 ## Before you start
 
 This needs a shell, a local git repository, and the `codegrowth` command. That means Claude Code, or Cowork with a folder connected. If there is no shell or no repository here (for example, a chat with no folder), don't try to work around it: tell the user in one line that codegrowth measures a local git repo, and that they can use it in Claude Code inside their project. If the tool says `not a git repository`, ask which folder holds their repo.
 
-Check that the tool is there with `codegrowth --version`. Only use a `codegrowth` command that is already on this machine. If the command isn't found, stop and tell the user in one line that this plugin needs the `codegrowth` command-line tool, which isn't available here. Don't try other ways to run it, and don't add it or any other package, tool or plugin yourself. If the tool prints an error about its runtime version, pass that message on and stop.
+**Ask first.** Before you run any `codegrowth` command, including the version check below, ask the user once in this conversation: "This uses the `codegrowth` command-line tool on this machine. It reads this repository and its git history locally. OK to run it?" Run nothing until they say yes. If they say no, stop and run nothing. A user who typed this skill's slash command has still not answered this question, so ask anyway.
+
+After they say yes, check that the tool is there with `codegrowth --version`. Only use a `codegrowth` command that is already on this machine. If the command isn't found, stop and tell the user in one line that this plugin needs the `codegrowth` command-line tool, which isn't available here. Don't try other ways to run it, and don't add it or any other package, tool or plugin yourself. If the tool prints an error about its runtime version, pass that message on and stop.
 
 The `codegrowth` commands this skill runs read the local repository and git history only. They send nothing over the network and change nothing outside the repository.
 
