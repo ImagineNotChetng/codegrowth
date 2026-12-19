@@ -55,6 +55,7 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Changed
 
 - The directory plugin's README, skills and agent no longer name a package manager, give setup steps or include web addresses, which the Claude plugin directory refuses. When the command-line tool is missing, Claude now points to the plugin's homepage. A test keeps those words out (#163).
+- The directory plugin's plugin.json no longer names npm or has a `repository` address, which the Claude plugin directory refuses, and its `privacyPolicyUrl` now points to a new privacy policy page on the codegrowth site (#164).
 - Added dependency-count tests for Dart pubspecs, Pipfiles, Gemfiles, and Composer manifests (#39).
 - This repo's README refresh now opens a pull request that merges itself once CI passes, instead of pushing to `main`, because `main` requires CI to pass. The published action's `commit: true` is unchanged.
 - Added CLI tests for invalid arguments, missing Git history and configuration files, and hook diagnostics (#38).
@@ -63,6 +64,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 - Report unknown top-level keys (with typo hints) and validate `session.enabled`, `session.maxLines`, `readme.rows`, `readme.sparkline`, `readme.alerts`, `maxFileBytes`, and `ignore` string entries in `.codegrowth.json` (#162).
 - Reject `--points` values outside the whole-number range of 2 to 52 (#147).
+- Built-in skip rules now also exclude `.angular/`, `.turbo/`, `.parcel-cache/`, `.output/`, `.vercel/`, `.expo/`, `.docusaurus/`, and `.cache/` build caches.
 
 ## [0.2.2] - 2026-12-09
 
@@ -138,7 +140,6 @@ From trial runs on flask, commander.js, glow and fastify:
 - Prune no longer flags `examples/`, `benchmarks/`, `tools/`, `.prettierrc.js`-style config files or `*.test-d.ts` type tests as unreferenced.
 - Prune double-checks unused npm dependencies with `git grep`, so imports from build scripts and generated files count, and treats ESLint/Prettier/Stylelint plugins and configs as tooling.
 - Duplicate-file detection ignores dotfiles such as copied `.gitignore`s.
-- Built-in skip rules now also exclude `.angular/`, `.turbo/`, `.parcel-cache/`, `.output/`, `.vercel/`, `.expo/`, `.docusaurus/`, and `.cache/` build caches.
 
 ## [0.1.0] - 2026-12-08
 
