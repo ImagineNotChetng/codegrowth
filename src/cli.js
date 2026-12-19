@@ -303,7 +303,6 @@ const commands = {
     const { snap, config, opts, cwd } = takeSnapshot(argv, io, { file: 'string', svg: 'boolean', chart: 'string', check: 'boolean' });
     if (opts.file !== undefined && !insideRepo(opts.file)) throw new Error('--file must be a relative path inside the repository');
     if (opts.chart !== undefined && !['line', 'area'].includes(opts.chart)) throw new Error('--chart must be line or area');
-    if (opts.file !== undefined && !insideRepo(opts.file)) throw new Error('--file must be a relative path inside the repository');
     const root = repoRoot(cwd);
     warnShallow(snap, io);
     const notes = config.readme.alerts ? computeAlerts(snap, config.alerts).slice(0, 1).map((a) => `⚠️ ${a.message}`) : [];

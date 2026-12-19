@@ -1,19 +1,43 @@
-import { readFileSync, existsSync } from 'node:fs';
-import { join, normalize, isAbsolute, sep } from 'node:path';
+import { readFileSync, existsSync, realpathSync, lstatSync, readlinkSync } from 'node:fs';
+import { join, dirname, basename, resolve, relative, sep, isAbsolute, posix, win32 } from 'node:path';
+
+export function insideRepo(p) {
+  if (typeof p !== 'string' || !p.trim()) return false;
+  if (posix.isAbsolute(p) || win32.isAbsolute(p) || /^[A-Za-z]:/.test(p)) return false;
+  const norm = posix.normalize(p.replaceAll('\\', '/'));
+  return norm !== '..' && !norm.startsWith('../');
+}
+
+export function assertInsideRepoReal(root, targetPath, label) {
+  const realRoot = realpathSync(root);
+  let probe = resolve(root, targetPath);
+  const tail = [];
+  for (let depth = 0; depth < 40; depth++) {
+    try {
+      const realProbe = realpathSync(probe);
+      const resolved = resolve(realProbe, ...tail);
+      const rel = relative(realRoot, resolved);
+      if (rel === '..' || rel.startsWith('..' + sep) || isAbsolute(rel)) {
+        throw new Error(`${label} must stay inside the repository (resolves outside)`);
+      }
+      return;
+    } catch (err) {
+      if (err.message?.includes('must stay inside the repository')) throw err;
+      try {
+        if (lstatSync(probe).isSymbolicLink()) {
+          probe = resolve(dirname(probe), readlinkSync(probe));
+          continue;
+        }
+      } catch { /* probe does not exist yet */ }
+      const parent = dirname(probe);
+      if (parent === probe) break;
+      tail.unshift(basename(probe));
+      probe = parent;
+    }
+  }
+}
 
 export const CONFIG_FILE = '.codegrowth.json';
-
-// True when p is a non-empty relative path that stays inside the repository.
-// Backslashes count as separators on every platform so Windows paths are checked too.
-export function insideRepo(p) {
-  if (typeof p !== 'string' || p.length === 0) return false;
-  const posix = p.replaceAll('\\', '/');
-  if (posix.startsWith('/') || /^[A-Za-z]:/.test(posix)) return false;
-  const normalized = normalize(posix);
-  if (normalized === '' || normalized === '.' || normalized === '..') return false;
-  if (isAbsolute(normalized) || /^[A-Za-z]:/.test(normalized)) return false;
-  return !normalized.startsWith('..' + sep) && !normalized.startsWith('../');
-}
 
 export const ALERT_IDS = ['growth-spike', 'above-baseline', 'tests-outpace-source', 'concentrated-growth', 'deps-jump', 'unusual-growth'];
 
@@ -181,8 +205,6 @@ function validate(c) {
   if (!insideRepo(c.readme?.svgDir)) problems.push('"readme.svgDir" must be a relative path inside the repository');
   if (typeof c.readme?.sparkline !== 'boolean') problems.push('"readme.sparkline" must be true or false');
   if (!['line', 'area'].includes(c.readme?.chart)) problems.push('"readme.chart" must be "line" or "area"');
-  if (!insideRepo(c.readme?.file)) problems.push('"readme.file" must be a non-empty relative path inside the repository');
-  if (!insideRepo(c.readme?.svgDir)) problems.push('"readme.svgDir" must be a non-empty relative path inside the repository');
   if (!Number.isInteger(c.readme?.rows) || c.readme.rows < 1) problems.push('"readme.rows" must be a whole number of 1 or more');
   if (typeof c.readme?.alerts !== 'boolean') problems.push('"readme.alerts" must be true or false');
   if (typeof c.readme?.offer !== 'boolean') problems.push('"readme.offer" must be true or false');
