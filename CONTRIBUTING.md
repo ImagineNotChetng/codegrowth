@@ -95,6 +95,8 @@ By contributing, you agree that your contributions are licensed under the MIT Li
 
 ## Releasing
 
+Follow the full checklist in [docs/RELEASING.md](docs/RELEASING.md). In short:
+
 1. Move the `## [Unreleased]` entries into a new `## [x.y.z] - YYYY-MM-DD` section in `CHANGELOG.md`.
 2. Set the same version in `package.json`, `.claude-plugin/plugin.json` and `directory-plugin/.claude-plugin/plugin.json`, and merge that to `main`.
 3. Run **Release** from the Actions tab on `main`, which releases and publishes to npm in one run (it tags the commit as `v` + the package.json version), or tag and push yourself: `git tag vx.y.z && git push origin vx.y.z`.
