@@ -8,6 +8,8 @@ Good places to start:
 - A `prune` suggestion that was wrong on your repo. These are the most useful reports we get.
 - A repo where the numbers look off. Tell us what you expected.
 
+If codegrowth helps you, a star on GitHub helps others find it. It's optional: issues, pull requests and help never depend on it.
+
 ## Reporting a problem
 
 Open an [issue](https://github.com/nolawi/codegrowth/issues/new/choose) and include:
