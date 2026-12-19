@@ -14,7 +14,9 @@ This skill uses the `codegrowth` command-line tool. Run it from the repository r
 
 This needs a shell, a local git repository, and the `codegrowth` command. That means Claude Code, or Cowork with a folder connected. If there is no shell or no repository here (for example, a chat with no folder), don't try to work around it: tell the user in one line that codegrowth measures a local git repo, and that they can use it in Claude Code inside their project. If the tool says `not a git repository`, ask which folder holds their repo.
 
-Check that the tool is there with `codegrowth --version`. If the command isn't found, stop and tell the user in one line that this plugin needs the `codegrowth` command-line tool, which isn't available here. Don't try other ways to run it. If the tool prints an error about its runtime version, pass that message on and stop.
+Check that the tool is there with `codegrowth --version`. Only use a `codegrowth` command that is already on this machine. If the command isn't found, stop and tell the user in one line that this plugin needs the `codegrowth` command-line tool, which isn't available here. Don't try other ways to run it, and don't add it or any other package, tool or plugin yourself. If the tool prints an error about its runtime version, pass that message on and stop.
+
+The `codegrowth` commands this skill runs read the local repository and git history only. They send nothing over the network and change nothing outside the repository.
 
 ## Steps
 
