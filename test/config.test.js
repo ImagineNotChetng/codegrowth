@@ -58,6 +58,7 @@ test('invalid config is reported clearly', () => {
       [{ maxFileBytes: 0 }, /"maxFileBytes" must be a positive number/],
       [{ ignore: ['dist/', 42] }, /"ignore" entries must be strings/],
       [{ categories: { source: [1] } }, /"categories\.source" entries must be strings/],
+      [{ readme: { file: '../README.md' } }, /"readme\.file" must be a relative path inside the repository/],
       [{ readme: { svgDir: '../x' } }, /"readme\.svgDir" must be a relative path inside the repository/],
       [{ readme: { svgDir: '/tmp/x' } }, /"readme\.svgDir" must be a relative path inside the repository/],
       [{ readme: { svgDir: '' } }, /"readme\.svgDir" must be a relative path inside the repository/],

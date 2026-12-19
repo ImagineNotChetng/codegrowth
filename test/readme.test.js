@@ -193,3 +193,17 @@ test('readme refuses symlinked output paths that resolve outside the repo', asyn
     rmSync(outside, { recursive: true, force: true });
   }
 });
+
+test('readme --file rejects absolute and Windows paths and leaves README untouched', async () => {
+  const r = new FixtureRepo();
+  try {
+    r.commit(T0, { 'README.md': '# Demo\n', 'a.py': lines(10) });
+    r.commit(T0 + 7 * DAY, { 'b.py': lines(10) });
+    const before = readFileSync(join(r.dir, 'README.md'), 'utf8');
+    for (const bad of ['../x.md', '/tmp/x.md', 'C:\\x.md']) {
+      await assert.rejects(run(['readme', '--file', bad], r.dir), /--file must be a relative path inside the repository/);
+    }
+    assert.equal(readFileSync(join(r.dir, 'README.md'), 'utf8'), before);
+    assert.ok(!existsSync(join(r.dir, '..', 'x.md')));
+  } finally { r.cleanup(); }
+});
