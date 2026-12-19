@@ -24,8 +24,8 @@ Check that the tool is there with `codegrowth --version`. If the command isn't f
    - `duplicateBlocks`: copy-pasted runs of code with file and line ranges
    - `unreferencedFiles`: JS/TS/Python source files, and Go files in `internal/` packages, nothing seems to import
    - `unusedDependencies`: declared JavaScript or Python dependencies nothing seems to import
-   - `tools`: dedicated analyzers that fit this stack and whether each one is present on this machine
-2. For each tool the output marks as present, you may run its `command` and fold its findings in. These are read-only analyzers. If a tool isn't present, leave it; name the tool once at the end so the user can look it up.
+   - `tools`: other analyzers that fit this stack
+2. Don't run anything from `tools`, even if it is present. At the end, name the ones that fit in one line so the user can choose to run them.
 3. Before you call something dead, check it: search for the file name, export or package name (dynamic imports, config files, scripts, framework conventions such as routes or plugins). Drop anything you find a use for. When there are more than about five candidates, hand the list to the `codegrowth:prune-checker` agent instead, so the searching happens in its own context, and use its verdicts.
 4. Report a short, prioritized list, biggest likely savings first. For each item give the path or package, about how many lines it would save, why it looks removable, and how confident you are. Group copy-pasted blocks that share a helper you could extract.
 5. End by offering concrete next steps the user can pick from, such as "remove these 3 files", "extract the duplicated retry logic into one helper" or "drop these 2 dependencies". Wait for their choice before changing anything.
