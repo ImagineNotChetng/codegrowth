@@ -6,8 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
-- README Contributors section with contributor avatars, and an optional line about starring the repo in the README and CONTRIBUTING.
-- `prune` finds unused Go modules and Rust crates: direct `go.mod` requires no `.go` file imports, and `[dependencies]` crates no `.rs` file uses (dev/build dependencies skipped) (#207).
+- Cover session setting limits and disabled repository paths in unit tests (#222).
 
 - Respect Linguist generated, vendored and documentation attributes in snapshots, diffs and prune (#206).
 - Document all CLI exit codes in one place, with a CI example (#194).
